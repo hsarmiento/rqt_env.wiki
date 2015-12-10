@@ -1,13 +1,13 @@
-# Welcome to the rqt_env wiki!
+# Bienvenido a la wiki de rqt_env! (sorry, it's spanish)
 
-## What is rqt_env?
+## ¿Qué es rqt_env?
 
-## What is rqt_env for?
+## ¿Para qué sirve rqt_env?
 
-## What problem does rqt_env solve?
+## ¿Qué problema resuelve rqt_env?
 colocar algún dibujo de lo que pasa actualmente
 
-## What design principles underlie rqt_env?
+## ¿Que principios de diseño posee rqt_env?
 
-## How does rqt_env accomplish its goals?
+## ¿Cómo alcanza los objetivos rqt_env?
 como lo hacemos nosotros

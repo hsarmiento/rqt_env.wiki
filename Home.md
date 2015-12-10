@@ -5,8 +5,20 @@
 
 ## ¿Para qué sirve rqt_env?
 
+`rqt_env` fue desarrollado para lo siguiente:
+
+* Evitar errores humanos al incluir o modificar variables de entorno de ROS en archivos que guarden de manera permanente valores de entorno del sistema operativo y que puedan afectar las propiedades de otros software (por ejemplo, `.bashrc` o `profile.d`).
+* Gestionar de manera dinámica el cambio de configuraciones de diferentes robots almacenados por el usuario
+* Descentralizar el uso de archivos `.bashrc` (o similares)
+
 ## ¿Qué problema resuelve rqt_env?
-colocar algún dibujo de lo que pasa actualmente
+Las variables de entorno permiten almacenar valores de las aplicaciones de manera que el sistema operativo pueda hacer uso de aquellas para diferentes tareas. Para que estas variables persistan de forma permanente, es de gran ayuda la utilización de diversos tipos de archivos que permiten almacenar tales valores. Por ejemplo, `.bashrc`, `/etc/environment`, `/etc/profile.d/`, entre otros. 
+
+Al hacer uso de ROS y según lo expuesto en la misma [comunidad](http://answers.ros.org/question/122666/setting-up-ros-where-to-put-environment-variable/) de este framework, los valores para las variables de entorno de ROS pueden ser configuradas dentro del archivo `.bashrc`, para luego aplicar el comando `source` sobre ellas de modo que cada vez que se abra una nueva terminal, los cambios tengan efecto sobre el sistema.
+
+Sin embargo, la acción descrita anteriormente podría no estar exenta de errores humanos ya que el archivo `.bashrc` también posee configuraciones de otras aplicaciones, por lo que modificar una de éstas generaría estados no esperados los cuales serían difícilmente detectables. 
+
+**colocar algún dibujo de lo que pasa actualmente**
 
 ## ¿Que principios de diseño posee rqt_env?
 

@@ -80,7 +80,7 @@ def getRobots(self):
 		return l
 ```
 
-## Estados de botones
+### Estados de botones
 
 En la clase `EnvWidget` así como en la clase `DialogRobot` es posible cambiar el estado de los botones para que se habiliten/inhabiliten según las operaciones que realice el usuario. Además, se recomienda encapsular estos botones en una función.
 
@@ -94,3 +94,33 @@ def show_click_row(self):
         self.txtValueRos.setText(item.text(1)) #fija un valor para el campo de texto de valor de variable
         self.btnSaveRos.setEnabled(True)
 ```   
+
+
+## Validación de variables
+
+La clase `DialogRobot` posee diferentes validaciones que se ejecutan al agregar una nueva variable asociada a un robot. Para agregar nuevas, basta con crear nuevas funciones basándose en las existentes, como por ejemplo:
+
+```python
+def validate_ip(self,s):
+	    a = s.split('.')
+	    if len(a) != 4:
+	        return False
+	    for x in a:
+	        if not x.isdigit():
+	            return False
+	        i = int(x)
+	        if i < 0 or i > 255:
+	            return False
+	    return True
+```
+ 
+Luego, estas funciones deben ser incluidas en el método `click_btnSaveRobot`que permite guardar las variables en el `XML`:
+
+```python
+def click_btnSaveRobot(self):
+		if self.txtVariableRobot.text() == 'ROS_MASTER_URI':
+			parse = urlparse(self.txtValueRobot.text())
+			if not self.validate_ip(parse.netloc.split(':')[0]):
+				QMessageBox.information(self, 'ROS_MASTER_URI format',"ROS_MASTER_URI must have http://")
+				return False
+```

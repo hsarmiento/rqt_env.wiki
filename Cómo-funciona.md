@@ -1,4 +1,5 @@
-La presenta imagen representa la interacción de las diferentes clases que compone **rqt-env**. 
+La presenta imagen representa la interacción de las diferentes clases que compone **rqt-env**.
+
 La clase **env**, implementa funcionalidades que permite iniciar y cerrar la aplicación.
 
 La clase **env_widget**, implementa la funcionalidad para la administración de las variables propias de ROS y las lista de robots. Así mismo, implementa la funcionalidad de exportar el archivo .htbash e incorporar en el archivo .bashrc.

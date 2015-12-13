@@ -12,6 +12,6 @@ La presenta imagen representa la interacción de las diferentes clases que compo
 
 ![Diagrama de secuencia rqt_env](https://github.com/hsarmiento/rqt_env/blob/master/wiki_img/secuencia.PNG)
 
-La interacción inicia a partir de la clase  `env` el cual invoca la visualización de la ventana principal mediante la clase  `env_widget`, quien es la encargada de cargar los datos pre configurados almacenados en el archivo XML.
+La interacción inicia a partir de la clase  `env` el cual invoca la visualización de la ventana principal mediante la clase  `env_widget`, quien es la encargada de cargar los datos pre configurados almacenados en el archivo XML. La clase `env_widget` también invoca a la clase a la clase `env_os` quien es la encargada de gestionar el parseo entre el archivo XML y `.htbash` para su posterior incorporación en el archivo `.bashrc`.
 
 La ventana principal permite eligir dos opciones: configurar las variables propias de ROS, que mediante la clase `xml_info` gestiona las operaciones del CRUD al XML; y agregar y/o modificar las variables de los robots, para administrar las configuraciones de los robots se invoca mediante la clase `env_dialog_robot` el mismo que gestiona sus propias operaciones CRUD del XML.

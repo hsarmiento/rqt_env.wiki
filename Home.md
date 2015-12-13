@@ -21,6 +21,14 @@ Sin embargo, la acción descrita anteriormente podría no estar exenta de errore
 **colocar algún dibujo de lo que pasa actualmente**
 
 ## ¿Que principios de diseño posee rqt_env?
+* `rqt_env` está desarrollado con las herramientas y módulos propios de la configuración de ROS, por ejemplo, Python 2.5 o superior (y sus respectivas librerías estándares), `rqt`, entre otros.
+* Uso innecesario de librerías externas.
+* Protección de variables de entorno de otras aplicaciones.
+* Optimización en la configuración y selección de robot al realizar esta tarea de manera dinámica y a través de una GUI.
 
 ## ¿Cómo alcanza los objetivos rqt_env?
-como lo hacemos nosotros
+* Desarrollo de una GUI para la configuración dinámica de variables de entorno de ROS para distintos robots.
+* Intercambio rápido y sencillo entre diversos robots previamente configurados.
+* Validación de ciertas variables necesarias para la configuración de un robot.
+* Utilización de archivo `XML` para almacenar los valores añadidos, editados o eliminados dentro de la GUI.
+* Exportación de datos del archivo `XML` hacia un `.bash` adicional que es incluido en el `.bashrc` de modo que este no sufra modificaciones de forma directa.

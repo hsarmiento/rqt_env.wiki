@@ -32,3 +32,5 @@ Sin embargo, la acción descrita anteriormente podría no estar exenta de errore
 * Validación de ciertas variables necesarias para la configuración de un robot.
 * Utilización de archivo `XML` para almacenar los valores añadidos, editados o eliminados dentro de la GUI.
 * Exportación de datos del archivo `XML` hacia un `.bash` adicional que es incluido en el `.bashrc` de modo que este no sufra modificaciones de forma directa.
+
+![rqt_env](https://github.com/hsarmiento/rqt_env/blob/master/wiki_img/arquitectura.png)

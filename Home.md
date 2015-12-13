@@ -18,7 +18,7 @@ Al hacer uso de ROS y según lo expuesto en la misma [comunidad](http://answers.
 
 Sin embargo, la acción descrita anteriormente podría no estar exenta de errores humanos ya que el archivo `.bashrc` también posee configuraciones de otras aplicaciones, por lo que modificar una de éstas generaría estados no esperados los cuales serían difícilmente detectables. 
 
-**colocar algún dibujo de lo que pasa actualmente**
+![rqt_env](https://github.com/hsarmiento/rqt_env/blob/master/wiki_img/procesoactual.png)
 
 ## ¿Que principios de diseño posee rqt_env?
 * `rqt_env` está desarrollado con las herramientas y módulos propios de la configuración de ROS, por ejemplo, Python 2.5 o superior (y sus respectivas librerías estándares), `rqt`, entre otros.

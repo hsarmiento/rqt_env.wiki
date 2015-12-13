@@ -11,3 +11,5 @@ La presenta imagen representa la interacción de las diferentes clases que compo
 * La clase **xml_info**, esta clase es la  encargada de gestionar toda la funcionalidad del CRUD del XML de las variables generales de ROS.
 
 ![Diagrama de secuencia rqt_env](https://github.com/hsarmiento/rqt_env/blob/master/wiki_img/secuencia.PNG)
+
+La interacción a partir de la clase  `env`

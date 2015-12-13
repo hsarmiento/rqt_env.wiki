@@ -79,3 +79,18 @@ def getRobots(self):
 				l.append(t)
 		return l
 ```
+
+## Estados de botones
+
+En la clase `EnvWidget` así como en la clase `DialogRobot` es posible cambiar el estado de los botones para que se habiliten/inhabiliten según las operaciones que realice el usuario. Además, se recomienda encapsular estos botones en una función.
+
+```python
+def show_click_row(self):
+        self.btnRemoveRos.setEnabled(True) #activa botón remove
+        self.txtVariableRos.setEnabled(False) #activa input de texto para nombre de variable
+        self.txtValueRos.setEnabled(True)
+        item = self.env_ros_tree_widget.currentItem()
+        self.txtVariableRos.setText(item.text(0))
+        self.txtValueRos.setText(item.text(1)) #fija un valor para el campo de texto de valor de variable
+        self.btnSaveRos.setEnabled(True)
+```   

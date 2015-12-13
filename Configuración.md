@@ -124,3 +124,18 @@ def click_btnSaveRobot(self):
 				QMessageBox.information(self, 'ROS_MASTER_URI format',"ROS_MASTER_URI must have http://")
 				return False
 ```
+
+## Modificar ubicación y nombre de archivo bash adicional
+
+Actualmente las variables configuradas en `rqt_env` son almacenadas en una archivo adicional llamado `.htbash`, el cual es almacenado en la carpeta `/home/username/`. Para modificar la ubicación y nombre de este archivo, la clase `EnvOs` posee diferentes métodos que contienen la dirección de este:
+
+```python
+def export_to_general_htbash(self,list_variables):
+		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))  #ubicación en /home/username
+		cpath = '/'.join(cpath.split('/')[:3])+'/'
+		f = open(cpath+".htbash","a") #nombre de archivo .htbash
+		f.write('\n'+"#---variables ROS General------"+'\n')
+		for item in list_variables:
+			f.write("export "+item[0]+'='+item[1]+'\n')
+		f.close()
+```

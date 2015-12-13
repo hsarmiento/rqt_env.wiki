@@ -12,4 +12,4 @@ La presenta imagen representa la interacción de las diferentes clases que compo
 
 ![Diagrama de secuencia rqt_env](https://github.com/hsarmiento/rqt_env/blob/master/wiki_img/secuencia.PNG)
 
-La interacción a partir de la clase  `env`
+La interacción inicia a partir de la clase  `env` el cual invoca la visualización de la ventana principal mediante la clase  `env_widget`, quien es la encargada de cargar los datos pre configurados almacenados en el archivo XML.

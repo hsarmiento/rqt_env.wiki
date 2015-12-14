@@ -569,14 +569,3 @@ def unset_to_htbash(self,list_variables = []):
 			f.write("unset "+item+'\n')
 		f.close()
 ```
-### Export de variables
-```python
-def export_to_robot_htbash(self,list_variables,alias):
-		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))
-		cpath = '/'.join(cpath.split('/')[:3])+'/'
-		f = open(cpath+".htbash","a") #comment for testing
-		f.write('\n'+"#---variables Robot for "+alias+ " ----------"+'\n')
-		for item in list_variables:
-			f.write("export "+item[0]+'='+item[1]+'\n')
-		f.close()
-```

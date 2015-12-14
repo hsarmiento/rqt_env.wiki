@@ -520,7 +520,30 @@ El dialog que permite agregar o editar las configuraciones de un robot posee una
 </ui>
 ```
 ## Almacenamiento de datos
-
+```
+def add_variable_robot(self,alias,variable,value):
+		self.openXml()
+		is_new = True
+		for elem in self._root.iter(tag='robot'):
+			if elem.attrib['id'] == alias:
+				new_element = ET.Element('variable',{'name':variable,'value':value,'deleted':'0'})
+				elem.append(new_element)
+				is_new = False
+		if is_new:		
+			for child in self._root:
+				if child.tag == "robots":
+						new_element = ET.Element('robot',{'id':alias,'status':'1','deleted':'0'})
+						subElem = ET.SubElement(new_element, "variable", {'deleted':'0','name':variable,'value':value})
+						#ET.dump(new_element)
+						child.append(new_element)
+		cpath = os.path.join(self.rp.get_path('rqt_env'),'resource','env.xml') 
+		ET.ElementTree(self._root).write(cpath)
+		xml = minidom.parse(cpath)
+		pretty_xml_as_string = xml.toprettyxml()
+		f = open(cpath,'w')
+		f.write(pretty_xml_as_string)
+		f.close()
+```
 ## Exportación XML a htbash
 
 ### Unset de variables

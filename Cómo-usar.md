@@ -289,7 +289,61 @@ El diseño de la interfaz principal está elaborada sobre un archivo .ui ubicado
 </ui>
 ```
 
-De forma similar, el dialog que permite agregar o editar las configuraciones de un robot posee una estructura similar que también tiene los elementos y datos que ésta contendrá. Este archivo se encuentra en `/resource/NewRobotDialog.ui`
+
+Cabe mencionar que el diseño de estos widget se efectuaron con la herramiento QtDesigner, el cual permite elaborar ventanas mediante la acción de Drag and Drop, para luego simplemente exportar al archivo `.ui`
+
+
+### Carga de datos
+Como ejemplo (y de manera similar al widget principal) se expone la carga de datos desde el `.xml` al dialog de robot. Para ello, el archivo ubicado en `/src/rqt_env/env_dialog_robot.py` mantiene la clase `DialogRobot` que almacena una serie de métodos que permiten las interacciones con este elemento. Por ello, el método `refresh_variables()` realiza esta acción cargando los datos del `.xml` haciendo uso de la clase `DialogXMl`
+
+```python
+def refresh_variables(self):
+	    xml_dialog = DialogXml()
+	    xml_dialog.openXml()
+	    robot_variables = xml_dialog.getRobotVariables(self._alias)
+	    new_topics = {}
+	    for variable_name, variable_value in robot_variables:
+	        if variable_name not in self._variables or \
+	           self._variables[variable_name]['variable'] != variable_value:
+	            message_instance = None
+	            variable_item = self._recursive_create_widget_items(self.treeWidgetRobot, variable_name, variable_value, message_instance)
+	        else:
+	            new_topics[variable_name] = self._topics[variable_name]
+	            del self._topics[variable_name]
+```
+De manera adicional, se agrega el método `_recursive_create_widget_items` el cual instancia al objeto `TreeWidgetItem` para insertar cada variable y valor en las columnas correspondientes.
+
+```python
+def _recursive_create_widget_items(self, parent, variable_name, variable_value, message):
+	    item = TreeWidgetItem(variable_name, parent)
+	    item.setText(self._column_index['variable'], variable_name)
+	    item.setText(self._column_index['value'], variable_value) 
+	    return item
+```
+
+### Almacenamiento de datos
+Para efectuar esta tarea, se consideran 2 casos distintos. Uno para el caso de las variables generales de ROS y otro para la inclusión de las configuraciones independientes de cada robot. Por un lado, la clase `XmlInfo` mantiene los métodos para las variables generales y `DialogXml` para los robots. 
+
+En ambos, existen métodos similares que permiten la inclusión al final de las respectivas etiquetas y a su vez, entregando un formato más ordenado del `.xml` procesado, tal como se aprecia a continuación:
+
+```python
+def add_variable_general(self,variable,value):
+		self.openXml()
+		for child in self._root:
+			if child.tag == "general":
+					new_element = ET.Element('variable',{'name':variable,'value':value,'deleted':'0'})
+					child.append(new_element)
+		cpath = os.path.join(self.rp.get_path('rqt_env'),'resource','env.xml') 
+		ET.ElementTree(self._root).write(cpath)
+		xml = minidom.parse(cpath)
+		pretty_xml_as_string = xml.toprettyxml()
+		f = open(cpath,'w')
+		f.write(pretty_xml_as_string)
+		f.close()
+```
+## Dialog Robot
+
+El dialog que permite agregar o editar las configuraciones de un robot posee una estructura similar que también tiene los elementos y datos que ésta contendrá. Este archivo se encuentra en `/resource/NewRobotDialog.ui`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -465,60 +519,6 @@ De forma similar, el dialog que permite agregar o editar las configuraciones de 
  <connections/>
 </ui>
 ```
-
-Cabe mencionar que el diseño de estos widget se efectuaron con la herramiento QtDesigner, el cual permite elaborar ventanas mediante la acción de Drag and Drop, para luego simplemente exportar al archivo `.ui`
-
-
-### Carga de datos
-Como ejemplo (y de manera similar al widget principal) se expone la carga de datos desde el `.xml` al dialog de robot. Para ello, el archivo ubicado en `/src/rqt_env/env_dialog_robot.py` mantiene la clase `DialogRobot` que almacena una serie de métodos que permiten las interacciones con este elemento. Por ello, el método `refresh_variables()` realiza esta acción cargando los datos del `.xml` haciendo uso de la clase `DialogXMl`
-
-```python
-def refresh_variables(self):
-	    xml_dialog = DialogXml()
-	    xml_dialog.openXml()
-	    robot_variables = xml_dialog.getRobotVariables(self._alias)
-	    new_topics = {}
-	    for variable_name, variable_value in robot_variables:
-	        if variable_name not in self._variables or \
-	           self._variables[variable_name]['variable'] != variable_value:
-	            message_instance = None
-	            variable_item = self._recursive_create_widget_items(self.treeWidgetRobot, variable_name, variable_value, message_instance)
-	        else:
-	            new_topics[variable_name] = self._topics[variable_name]
-	            del self._topics[variable_name]
-```
-De manera adicional, se agrega el método `_recursive_create_widget_items` el cual instancia al objeto `TreeWidgetItem` para insertar cada variable y valor en las columnas correspondientes.
-
-```python
-def _recursive_create_widget_items(self, parent, variable_name, variable_value, message):
-	    item = TreeWidgetItem(variable_name, parent)
-	    item.setText(self._column_index['variable'], variable_name)
-	    item.setText(self._column_index['value'], variable_value) 
-	    return item
-```
-
-### Almacenamiento de datos
-Para efectuar esta tarea, se consideran 2 casos distintos. Uno para el caso de las variables generales de ROS y otro para la inclusión de las configuraciones independientes de cada robot. Por un lado, la clase `XmlInfo` mantiene los métodos para las variables generales y `DialogXml` para los robots. 
-
-En ambos, existen métodos similares que permiten la inclusión al final de las respectivas etiquetas y a su vez, entregando un formato más ordenado del `.xml` procesado, tal como se aprecia a continuación:
-
-```python
-def add_variable_general(self,variable,value):
-		self.openXml()
-		for child in self._root:
-			if child.tag == "general":
-					new_element = ET.Element('variable',{'name':variable,'value':value,'deleted':'0'})
-					child.append(new_element)
-		cpath = os.path.join(self.rp.get_path('rqt_env'),'resource','env.xml') 
-		ET.ElementTree(self._root).write(cpath)
-		xml = minidom.parse(cpath)
-		pretty_xml_as_string = xml.toprettyxml()
-		f = open(cpath,'w')
-		f.write(pretty_xml_as_string)
-		f.close()
-```
-## Dialog Robot
-
 ## Almacenamiento de datos
 
 ## Exportación XML a htbash

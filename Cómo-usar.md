@@ -561,8 +561,7 @@ def export_to_general_htbash(self,list_variables):
 def unset_to_htbash(self,list_variables = []):
 		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))  #comment for testing
 		cpath = '/'.join(cpath.split('/')[:3])+'/'  #comment for testing
-		# f = open(self.cpathtest,"w")  #uncomment for testing
-		f=open(cpath+".htbash","w") #comment for testing
+	        f=open(cpath+".htbash","w") #comment for testing
 		for item in set(list_variables):
 			f.write("unset "+item+'\n')
 		f.close()
@@ -572,7 +571,6 @@ def unset_to_htbash(self,list_variables = []):
 def export_to_robot_htbash(self,list_variables,alias):
 		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))
 		cpath = '/'.join(cpath.split('/')[:3])+'/'
-		# f = open(self.cpathtest,"a")  #uncomment for testing
 		f = open(cpath+".htbash","a") #comment for testing
 		f.write('\n'+"#---variables Robot for "+alias+ " ----------"+'\n')
 		for item in list_variables:

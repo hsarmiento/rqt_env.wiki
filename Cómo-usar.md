@@ -520,6 +520,7 @@ El dialog que permite agregar o editar las configuraciones de un robot posee una
 </ui>
 ```
 ## Almacenamiento de datos
+Mediante el método `add_variable_robot` se realizar el almacenamiento de las variables de los robots, para ello primero se identifica el nodo padre `robots` que agrupa a todo los robots, posteriormente se identifica a los robots propiamente dicha con el tag `robot` quien tiene las variables y sus respectivos valores. 
 ```python
 def add_variable_robot(self,alias,variable,value):
 		self.openXml()
@@ -545,6 +546,7 @@ def add_variable_robot(self,alias,variable,value):
 		f.close()
 ```
 ## Exportación XML a htbash
+Mediante este método se exporta los valores del archivo `XML ` al archivo `.htbash`, para ello se recibe la lista de variables a exportar y luego se procede a escribir el archivo `.htbash`.
 ```python
 def export_to_general_htbash(self,list_variables):
 		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))
@@ -557,6 +559,7 @@ def export_to_general_htbash(self,list_variables):
 		f.close()
 ```
 ### Unset de variables
+Mediante este método  se realiza el `Unset` de las variables de entorno eliminadas del archivo XML, para ello se recibe la lista de las variables eliminadas.
 ```python
 def unset_to_htbash(self,list_variables = []):
 		cpath = os.path.dirname(os.path.abspath(sys.argv[0]))  #comment for testing
